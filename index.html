@@ -1,78 +1,65 @@
-<!DOCTYPE html>
-<html lang="es">
+<!DOCTYPE html> <!-- Documento HTML -->
+<html lang="es"> <!-- Idioma español -->
 <head>
-  <meta charset="UTF-8">
-  <title>Atrapa a la liebre</title>
+  <meta charset="UTF-8"> <!-- Tipo de letras -->
+  <title>Atrapa a la liebre</title> <!-- Nombre en la pestaña -->
   <style>
-    /* Área de juego */
-    #gameArea {
-      width: 300px;              /* ancho del área */
-      height: 300px;             /* alto del área */
-      border: 2px solid black;   /* borde */
-      position: relative;        /* permite posicionar elementos dentro */
-      margin: 20px auto;         /* centra el área */
-      background-color: #f0f0f0; /* color de fondo */
+    /* Área donde se juega */
+    #area {
+      width: 300px;  /* ancho */
+      height: 300px; /* alto */
+      border: 2px solid black; /* borde negro */
+      position: relative; /* para mover cosas dentro */
+      margin: 20px auto; /* centrado */
+      background-color: #f0f0f0; /* color gris claro */
     }
-
-    /* la liebre (cuadrado gris) */
-    #enemy {
-      width: 30px;               /* ancho */
-      height: 30px;              /* alto */
-      background-color: rgb(177, 169, 169);     /* color */
-      position: absolute;        /* posición absoluta dentro del área */
-      cursor: pointer;           /* cursor de mano */
+    /* La liebre (cuadro gris) */
+    #liebre {
+      width: 30px;  /* ancho */
+      height: 30px; /* alto */
+      background-color: gray; /* color gris */
+      position: absolute; /* se puede mover */
+      cursor: pointer; /* cambia el cursor */
     }
-
-    /* Marcador */
-    #score {
-      text-align: center;
-      font-size: 18px;
-      margin-top: 10px;
+    /* Marcador de puntos */
+    #marcador {
+      text-align: center; /* texto centrado */
+      font-size: 18px;    /* tamaño de letra */
+      margin-top: 10px;   /* espacio arriba */
     }
   </style>
 </head>
 <body>
-  <h2 style="text-align:center;">💥 Haz clic en la liebre</h2>
-
+  <h2 style="text-align:center;">💥 Haz clic en la liebre</h2> <!-- Título en la página -->
   <!-- Área de juego -->
-  <div id="gameArea">
-    <!-- Enemigo -->
-    <div id="enemy"></div>
+  <div id="area">
+    <div id="liebre"></div> <!-- La liebre -->
   </div>
-
   <!-- Marcador -->
-  <div id="score">Puntos: 0</div>
-
+  <div id="marcador">Puntos: 0</div> <!-- Texto de puntos -->
   <script>
-    // Seleccionamos elementos del DOM
-    const enemy = document.getElementById("enemy");
-    const gameArea = document.getElementById("gameArea");
-    const scoreDisplay = document.getElementById("score");
-
-    // Variable para el puntaje
-    let score = 0;
-
-    // Función para mover al enemigo a una posición aleatoria
-    function moveEnemy() {
-      const maxX = gameArea.clientWidth - enemy.clientWidth;
-      const maxY = gameArea.clientHeight - enemy.clientHeight;
-
-      const randomX = Math.floor(Math.random() * maxX);
-      const randomY = Math.floor(Math.random() * maxY);
-
-      enemy.style.left = randomX + "px";
-      enemy.style.top = randomY + "px";
+    // Guardar cosas del HTML
+    var liebre = document.getElementById("liebre");   // la liebre
+    var area = document.getElementById("area");       // el área
+    var marcador = document.getElementById("marcador"); // el marcador
+    var puntos = 0; // puntos del jugador
+    // Función para mover la liebre
+    function moverLiebre() {
+      var maxX = area.clientWidth - liebre.clientWidth; // límite en X
+      var maxY = area.clientHeight - liebre.clientHeight; // límite en Y
+      var aleatorioX = Math.floor(Math.random() * maxX); // número al azar en X
+      var aleatorioY = Math.floor(Math.random() * maxY); // número al azar en Y
+      liebre.style.left = aleatorioX + "px"; // mover en X
+      liebre.style.top = aleatorioY + "px";  // mover en Y
     }
-
-    // Evento: clic en el enemigo
-    enemy.addEventListener("click", () => {
-      score++; // aumenta el puntaje
-      scoreDisplay.textContent = "Puntos: " + score; // actualiza marcador
-      moveEnemy(); // mueve el enemigo a otra posición
+    // Cuando haces clic en la liebre
+    liebre.addEventListener("click", function() {
+      puntos++; // sumar un punto
+      marcador.textContent = "Puntos: " + puntos; // mostrar puntos
+      moverLiebre(); // mover la liebre otra vez
     });
-
-    // Inicializamos el juego
-    moveEnemy();
+    // Al inicio del juego
+    moverLiebre(); // poner la liebre en un lugar al azar
   </script>
 </body>
 </html>
